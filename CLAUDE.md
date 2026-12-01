@@ -48,8 +48,10 @@ persistence.
 ## Architecture
 
 - **Base image**: `ubuntu:26.04`. Node.js is not present on this base and is
-  installed via the NodeSource setup script (`setup_24.x`) before `npm
-  install -g @anthropic-ai/claude-code`.
+  copied from the official `node:24-slim` image (`COPY --from`, into
+  `/usr/local`) before `npm install -g @anthropic-ai/claude-code`.
+  `DISABLE_AUTOUPDATER=1` is set because the global install is root-owned and
+  can't self-update; update by rebuilding the image.
 - **User**: runs as Ubuntu's built-in `ubuntu` user (uid/gid 1000) rather than
   creating a new one, with passwordless `sudo` added. Claude Code's config
   directory (`/home/ubuntu/.claude`) is where the `claude_config` volume /
