@@ -48,12 +48,11 @@ ENV DISABLE_AUTOUPDATER=1
 ARG USERNAME=ubuntu
 
 # - passwordless sudo for the user
-# - ~/.claude is where Claude Code config/auth persists (mounted as a volume)
 # - /workspace is the default project dir (bind-mounted by compose)
 RUN echo "$USERNAME ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers.d/$USERNAME \
     && chmod 0440 /etc/sudoers.d/$USERNAME \
-    && mkdir -p /home/$USERNAME/.claude /workspace \
-    && chown -R $USERNAME:$USERNAME /home/$USERNAME /workspace
+    && mkdir -p /workspace \
+    && chown $USERNAME:$USERNAME /workspace
 
 WORKDIR /workspace
 
